@@ -1,7 +1,7 @@
 $ rpol-build --game "The Lantern Road" build
 game 7001: The Lantern Road
-wrote 7001-the-lantern-road.html (2776 KB, 109 tiddlers): 6 thread(s), 22 posts (20 from the author's RUBB source, 2 converted from the site's HTML, 0 left as the site's HTML), 4 character(s) (4 with a description), 7 supporting page(s)
+wrote 7001-the-lantern-road.html (2848 KB, 109 tiddlers): 6 thread(s), 22 posts (20 from the author's RUBB source, 2 converted from the site's HTML, 0 left as the site's HTML), 4 character(s) (4 with a description), 7 supporting page(s)
 private content: 2 thread(s), 5 post(s), 3 own-account page(s); check before sharing
-images: 5 embedded (0 KB), 0 left out
+images: 5 embedded (54 KB), 0 left out
 build report in data/out/7001-the-lantern-road/7001-the-lantern-road.report.json
 tiddler JSON kept in data/out/7001-the-lantern-road/work-7001-the-lantern-road/tiddlers

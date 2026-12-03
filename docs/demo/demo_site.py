@@ -75,9 +75,10 @@ PRIVATE = [  # (ti, title, [(author ci, html, source)], to)
 
 
 def png(colour, size=48) -> bytes:
-    """A small solid-colour PNG (no image library needed)."""
+    """A small solid-colour PNG (no image library needed). The data is stored, not compressed: compressed output
+    differs between zlib builds, and the demo's transcripts show byte counts that must not depend on the machine."""
     row = b"\x00" + bytes(colour) * size
-    raw = zlib.compress(row * size)
+    raw = zlib.compress(row * size, 0)
     def chunk(t, d):
         c = struct.pack(">I", len(d)) + t + d
         return c + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
