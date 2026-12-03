@@ -1,0 +1,13 @@
+title: rpol-scrape inventory
+tags: rpol-scrape
+
+Lists the threads found on the saved list pages: scope, thread id (`ti`), the number of list pages it was seen on (`pg`), group, reply count, state (open or closed), last reply and title. The ids are what `--thread` takes in other commands. Makes no requests, and shows nothing until [[rpol-scrape run]] has saved the lists.
+
+```
+rpol-scrape --game "<name>" inventory
+rpol-scrape --game "<name>" inventory --scope private --json
+```
+
+!! Options
+
+{{rpol-scrape inventory options}}

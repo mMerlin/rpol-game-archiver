@@ -1,0 +1,10 @@
+{
+  "description": "rpol_game_archiver documentation",
+  "plugins": [
+    "tiddlywiki/markdown"
+  ],
+  "themes": [
+    "tiddlywiki/vanilla",
+    "tiddlywiki/snowwhite"
+  ]
+}

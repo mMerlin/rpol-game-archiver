@@ -1,0 +1,5 @@
+$ rpol-build --game "The Lantern Road" convert
+game 7001: The Lantern Road
+checking 2 posts that have no RUBB source
+2 of 2 converted and checked (the plugin renders the RUBB to the same HTML as the site), 0 stay as the site's HTML; 0 flagged lossy
+written to data/build/7001-the-lantern-road/conversions.jsonl

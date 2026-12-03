@@ -1,0 +1,9 @@
+$ rpol-scrape --game "The Lantern Road" run --all-threads --scope both --max-requests 20
+game 7001: The Lantern Road
+[1/6] saved thread-page http://127.0.0.1:8765/display.cgi?gi=7001&ti=1&date=111&msgpage=&show=all
+[2/6] saved thread-page http://127.0.0.1:8765/display.cgi?gi=7001&ti=2&date=111&msgpage=&show=all
+[3/6] saved thread-page http://127.0.0.1:8765/display.cgi?gi=7001&ti=3&date=111&msgpage=&show=all
+[4/6] saved thread-page http://127.0.0.1:8765/display.cgi?gi=7001&ti=4&date=111&msgpage=&show=all
+[5/6] saved thread-page http://127.0.0.1:8765/display.cgi?gi=7001&priv=1&ti=21&ci=11&date=921&msgpage=&show=all
+[6/6] saved thread-page http://127.0.0.1:8765/display.cgi?gi=7001&priv=1&ti=22&ci=11&date=922&msgpage=&show=all
+6 requests, 6 saved, 0 failed; stopped: done

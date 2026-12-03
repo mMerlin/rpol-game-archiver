@@ -1,0 +1,8 @@
+$ rpol-scrape --game "The Lantern Road" characters
+game 7001: The Lantern Road
+     ci status    posts threads  name
+     10 current       8       5  Narrator
+     11 current       8       6  Mira Vale
+     12 current       6       5  Tobin Reed
+     13 current       0       0  Old Pell
+4 characters; 0 deleted (in threads, not in the cast); 0 post(s) with no character id

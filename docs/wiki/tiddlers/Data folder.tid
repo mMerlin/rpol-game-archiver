@@ -1,0 +1,21 @@
+title: Data folder
+tags: Contents
+
+Everything the programs write is under one folder, `data/` in the folder you run them from (change it with `--data-dir` or `RPOL_DATA`). It is not part of the repository: it holds other people's posts. See [[Responsible use]].
+
+|!Path |!Written by |!Contents |
+|`data/raw/<id>-<game slug>/` |`rpol-scrape` |the saved pages exactly as the site returned them, with `manifest.jsonl` (address, kind, ids, title, file, status and SHA-256 of every page, so runs resume) and `game.json` |
+|`…/lists/`, `…/threads/public/<ti>-<title>/`, `…/threads/private/<ti>-<title>/`, `…/pages/`, `…/images/` |`rpol-scrape` |thread lists, the pages of each thread, the supporting pages (cast, characters, map, ...) and the images |
+|`…/threads/*/<ti>-<title>/sources.jsonl` |`rpol-scrape sources` |the RUBB text of each post, one line per post, only ever appended to |
+|`data/raw/_account/` |`rpol-scrape` |your account's home page, used only to find your games |
+|`data/build/<id>-<game slug>/` |`rpol-build parse` and friends |the records, as JSON Lines: see [[Records and tiddlers]] |
+|`data/out/<id>-<game slug>/` |`rpol-build build` |the wiki file, its report, and a `work-…` folder with the tiddlers it was made from |
+|`data/STOP` |you |if it exists, a running `rpol-scrape` stops cleanly |
+
+!! Rules
+
+* ''Each stage reads only the stage before it.'' `raw` is never edited by hand; `build` and `out` can be deleted and rebuilt at any time.
+* ''Identity is the ids in the manifest.'' The slugs in folder and file names are labels, never parsed.
+* ''`raw` is the expensive part:'' thousands of paced requests. Back it up somewhere you control if it matters to you.
+* ''Never put credentials here.'' The cookie file lives in `~/.config/rpol-scrape/`.
+* ''Sharing anything from here is sharing other people's posts:'' see [[Responsible use]].

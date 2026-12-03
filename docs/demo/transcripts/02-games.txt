@@ -1,0 +1,4 @@
+$ rpol-scrape games
+[1/1] saved account-home http://127.0.0.1:8765/
+  7001  The Lantern Road
+1 games. Use: rpol-scrape --game <id or name> run --dry-run

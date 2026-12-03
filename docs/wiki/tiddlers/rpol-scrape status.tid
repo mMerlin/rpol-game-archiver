@@ -1,0 +1,14 @@
+title: rpol-scrape status
+tags: rpol-scrape
+
+Counts the saved pages of the game by kind: done, pending and failed, and lists the threads that need a look. Makes no requests.
+
+```
+rpol-scrape --game "<name>" status
+```
+
+"Pending" is work the next [[rpol-scrape run]] would do; "failed" pages are fetched again by `run --retry-failed`.
+
+!! Options
+
+{{rpol-scrape status options}}

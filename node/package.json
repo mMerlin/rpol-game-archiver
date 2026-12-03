@@ -1,0 +1,9 @@
+{
+  "name": "rpol-game-archiver-tiddlywiki",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Installs the TiddlyWiki command line tool that rpol-build uses to make the wiki file",
+  "devDependencies": {
+    "tiddlywiki": "5.3.8"
+  }
+}

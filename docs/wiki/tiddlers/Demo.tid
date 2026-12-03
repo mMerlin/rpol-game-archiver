@@ -1,0 +1,64 @@
+title: Demo
+tags: Contents
+
+A complete run, from login to the finished wiki, on an invented game: ''The Lantern Road''. Nothing in it is real. The "site" is a small program in this repository (`docs/demo/demo_site.py`) that answers on your own computer in the page layout the scraper reads; the programs below are the real `rpol-scrape` and `rpol-build`, and what you see is what they printed.
+
+<a href="demo.html" target="_blank">Open the demo archive</a> (the wiki that `rpol-build build` made at the end of this page), if this documentation is served with it. The posts, characters, images and private threads in it are all made up.
+
+[img[Image archive]]
+
+!! About these transcripts
+
+* The demo site's address is `http://127.0.0.1:8765`. On the real site the addresses start with `https://rpol.net`; nothing else changes.
+* Times, and the folders on the machine that made the transcripts, are replaced by fixed values.
+* The transcripts are kept in `docs/demo/transcripts/`, and a test makes sure they still match what the programs print.
+
+!! 1. Log in
+
+[img[Image login]]
+
+On the left, the demo's stand-in for the login page (on the real site it is rpol.net's own); on the right, the terminal. The program opened the browser, the person logged in, pressed Enter, and the cookie file was written.
+
+{{Transcript login}}
+
+!! 2. Choose the game
+
+{{Transcript games}}
+
+!! 3. First run: the thread lists
+
+A plain `run` saves the lists of public and private threads and nothing else.
+
+{{Transcript first-run}}
+
+{{Transcript inventory}}
+
+`inventory` reads the saved lists: every thread, its group, its number of replies and whether it is open or closed. Closed threads matter later: in them you cannot fetch other authors' RUBB text.
+
+!! 4. The threads, and everything else
+
+{{Transcript threads}}
+
+{{Transcript supporting}}
+
+{{Transcript sources}}
+
+`sources` makes one request for each post that has an edit or quote form, and notes the posts that have neither. Here two posts are in the closed thread, written by other players: they will be built from the site's HTML.
+
+{{Transcript status}}
+
+{{Transcript report}}
+
+{{Transcript characters}}
+
+!! 5. Build the wiki
+
+{{Transcript parse}}
+
+{{Transcript check}}
+
+{{Transcript convert}}
+
+{{Transcript build}}
+
+The two posts with no RUBB source were converted from the site's HTML, and the plugin showed the same result as the site, so the wiki has RUBB for every post. The summary warns about the private threads, as it should. Open the file in a browser: see [[Using the archive wiki]].

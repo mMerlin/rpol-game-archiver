@@ -1,0 +1,40 @@
+name: Release assets
+
+# When a version tag (v0.1.0, ...) is pushed: build the documentation wiki and the demo archive and attach them to
+# the GitHub release as single-file downloads that open offline in any browser.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: node/package-lock.json
+      - run: npm ci
+        working-directory: node
+      - run: python -m pip install -e .
+      - name: Build the documentation and the demo archive
+        run: python docs/build_docs.py --demo
+      - name: Attach them to the release (created if it does not exist yet)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cp docs/_site/index.html rpol-game-archiver-docs-${TAG}.html
+          cp docs/_site/demo.html rpol-game-archiver-demo-${TAG}.html
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes
+          gh release upload "$TAG" "rpol-game-archiver-docs-${TAG}.html" "rpol-game-archiver-demo-${TAG}.html" --clobber

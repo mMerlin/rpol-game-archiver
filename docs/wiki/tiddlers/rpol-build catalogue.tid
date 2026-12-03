@@ -1,0 +1,8 @@
+title: rpol-build catalogue
+tags: rpol-build
+
+For the posts that have both a RUBB source and the site's rendered page, renders the source with the plugin and compares it with the page, and reports the differences per construct (`pair-catalogue.json`). It shows where the plugin's rendering differs from the site, which is what the converter's checks rely on. A diagnostic: you do not need it to build.
+
+!! Options
+
+{{rpol-build catalogue options}}

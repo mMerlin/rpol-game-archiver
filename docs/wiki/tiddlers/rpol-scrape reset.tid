@@ -1,0 +1,14 @@
+title: rpol-scrape reset
+tags: rpol-scrape
+
+Marks every saved page of one kind as superseded, so the next [[rpol-scrape run]] fetches them again. No file is deleted: the old copies stay on disk. Use it when a kind of page needs fetching afresh, for example `reset --kind cast` after the cast changed.
+
+```
+rpol-scrape --game "<name>" reset --kind cast
+```
+
+For one page or kind in a single run, `run --refetch` does the same without marking anything.
+
+!! Options
+
+{{rpol-scrape reset options}}

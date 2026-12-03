@@ -1,0 +1,8 @@
+title: rpol-scrape characters
+tags: rpol-scrape
+
+Shows the characters seen in the saved threads against the cast page, one line each: the character id, the status (current, meaning on the cast page, or deleted), the number of posts and threads, the name and any other names the character posted under. Posts that carry no character id are counted separately. Makes no requests. [[rpol-build]] uses the same logic for the characters it builds.
+
+!! Options
+
+{{rpol-scrape characters options}}

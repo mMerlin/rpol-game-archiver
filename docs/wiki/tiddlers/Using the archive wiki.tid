@@ -1,0 +1,85 @@
+title: Using the archive wiki
+tags: Contents
+
+The wiki is a normal TiddlyWiki: one HTML file you open in a browser, with nothing to install and nothing sent anywhere. For TiddlyWiki itself (the story river, the sidebar, tags, search, saving) see the documentation at [[tiddlywiki.com|https://tiddlywiki.com/]]. This page covers only what the archiver adds. Remember what the file contains: [[Responsible use]].
+
+!! The start page
+
+The wiki opens on the game's start page: the game, what the file holds (it warns when private threads are included), the supporting pages, and the threads in two lists, public and private, in the site's order (notices first, then the newest activity first).
+
+!! Threads and posts
+
+A thread opens as a page listing all its posts in order. Each post is a line you can open:
+
+* `msg #N` links to that post's ''text''. Click the line outside the link to open or close the post's ''author box''.
+* The author box shows the character (a link to its page), the role and post count at the time, the bio lines, the portrait, the time posted, and anything notable: ''edited'' (the site's edit time) or ''flags'' (see below).
+* The text is shown as the site showed it. Where the post has RUBB (the markup of RPoL), the plugin renders it; the dice rolls show their details when you hover.
+
+Each post is three tiddlers: the post itself (`<game>/<thread>/<msg>`), its author box (`…/meta`) and its text (`…/body`). Private threads have `priv` in the title: `<game>/priv/<thread>/…`.
+
+!! Navigation bar
+
+Open a thread, a post, its author box or its text on its own (from a link, or with the sidebar's search) and a bar appears under the title:
+
+* on a post part: the thread, ◀ and ▶ to the previous and next post (staying on the same part, so from a text you step to the next text), and links to the whole post (🔗), its author box (ⓘ) and its text (📄), the current one shown in bold;
+* on a thread: ⤴ to the game's start page and ◀ ▶ to the previous and next thread in the start page's list.
+
+Inside a thread page the bar is not shown, to keep the thread clean.
+
+!! The text is the author's RUBB
+
+A post's text tiddler holds only the post, in the form you can paste straight back into an RPoL post: no links or notes are added to it. Where it came from is in its `body-source` field:
+
+|!`body-source` |!Meaning |
+|`edit` |the RUBB text from the site's edit form (the author's own post, as typed) |
+|`quote` |from the site's quote form (another author's post; the form's quote wrapper removed) |
+|`converted` |there was no source, so the site's HTML was converted to RUBB, and the conversion was checked by rendering it and comparing with the page. Tag `lossy` means some content may be missing (for example private lines meant for someone else). |
+|`html-fallback` |no source, and the conversion would not have matched, so the site's HTML is shown as it was |
+
+The `convert-note` field of a fallback post says why.
+
+!! Characters
+
+The `Characters` page lists everyone: the cast (with the role and post count), deleted characters, and names that appear on posts without a character id. Each character has a page: details from the site's cast and information pages, the portrait, the description when the site has one, other names it posted under, and the threads it posted in with the number of posts in each.
+
+!! Supporting pages
+
+Pages the site has besides threads are kept: game information, the cast as the site shows it, the map, and the dice log (the public rolls; "secret" rolls are left out, because only the account that saved the page could see them). Pages only your own account could see (ScratchPad, your character details, your die rolls) are included too, and tagged `private`.
+
+!! Views, search and saved filters
+
+* The ''Posts by character'' page lists one character's posts by date, in all threads or one thread, as links or as full posts.
+* Advanced Search (open it from the sidebar's search box) has a Filter tab with a drop-down of ready-made filters whose names start with "RPoL:": private posts, public posts, posts kept as HTML, converted posts, posts with dice rolls, posts with flags, edited posts, notice threads, characters by posts, deleted characters, and the supporting pages.
+* Every post has fields you can filter on: `author`, `ci`, `character`, `thread`, `in-thread`, `scope`, `msg`, `pos`, `when` (a sortable time), `posted`, `body-source`, `rolls`, `flags`, `edited`. Tags: `post`, `public` or `private`, `lossy`.
+
+!! Flags
+
+The build notes anything odd it found while reading the saved pages, in the `flags` field and the author box:
+
+|!Flag |!Meaning |
+|`duplicate-same` |the site showed this message twice with the same text; one copy is kept |
+|`duplicate-differs` |two different messages have the same number; both are kept, the second as `<msg>~<pos>` |
+|`source-ambiguous` |as above, the collected source is not used for them, because the form's link cannot tell the two apart |
+|`gap-before` |message numbers are missing just before this post (the author's post was deleted, or never saved) |
+|`source-author-differs` |the RUBB source was fetched for a post by a different author than the page shows; check it |
+
+!! Private threads, "Private to"
+
+Everything from private threads and pages is tagged `private`. In the editor toolbar of the RUBB plugin, the "Private to" menu is filled from the cast: `GM`, then every character, alphabetically (the tiddler `$:/config/philduby/rubb/PrivateToRecipients`, one name per line, which you can edit).
+
+!! Images
+
+Portraits and images in posts are embedded in the file when they were saved, up to the build's size limits. Others show from their original address and may disappear one day; the build report lists them.
+
+!! Making a copy without the private parts
+
+```
+rpol-build --game "<name>" build --exclude-scope private
+rpol-build --game "<name>" build --exclude-thread 60,private/9
+```
+
+A copy without private threads has no private tiddlers at all. It is still made of other people's posts: before it goes to anyone, read [[Responsible use]].
+
+!! Your own notes
+
+It is a wiki: you can add tiddlers and edit, and save your copy from the browser. A rebuild writes a new file, so your changes live only in the copy you saved.

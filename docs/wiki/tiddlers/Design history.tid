@@ -1,0 +1,11 @@
+title: Design history
+tags: Contents History
+
+The notes below were written while the tools were being built, in stages with a review at the end of each. They record why things are as they are, the findings about the site, and the decisions made. They are kept as written, so some details were later changed; where they disagree with these docs, these docs are right. Figures from the author's own games were removed. The notes name the old layout: the Python code was in `python/` (now `src/` and `tests/` at the top of the repository) and the base wiki in `wiki/` (now inside the `rpol_build` package).
+
+* [[History: scraper design]]: the first plan for stage 1, what the site's pages look like, decisions and open questions
+* [[History: scraper plan]]: the scraper's milestones, naming of saved files, the allowlist
+* [[History: build plan]]: the build's milestones: records, conversion and its render check, characters, pages, images, views and filters
+* [[RPoL site structure]]: what is known about the site's pages, URLs and limits, kept up to date
+
+[[Changelog]] lists what changed between releases.

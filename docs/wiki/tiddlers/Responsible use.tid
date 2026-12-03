@@ -1,0 +1,52 @@
+title: Responsible use
+tags: Contents
+
+This page is about what you may do with what the tools produce. It is not legal advice, and it is not RPoL's word: the site's own rules are linked below, and they are the ones that count.
+
+!! Two different things
+
+* ''The software'' (these programs, their code and these docs) is free to use under the MIT licence.
+* ''The archive'' (the saved pages in `data/` and the wiki you build from them) is made of RPoL content: other people's posts, characters, portraits and images. It falls under RPoL's rules, not under this project's licence. The MIT licence gives you no rights to it.
+
+!! What the site's terms say
+
+RPoL's Terms of Use say that content stays the property of its author: "All content published to this website remains the copyright material of the original author." The site itself owns only the compilation and display. The terms allow you, unless you are the original author, to "view, download and print contents from the Site" on two conditions: "the content may be used solely for informational purposes" and "the content may not be modified or altered in any way". They prohibit copying, reproducing, republishing, uploading, posting, transmitting or distributing content "without the express, written permission of the author", and using it for derivative works other than as the terms explicitly permit. Breaking the terms "may lead to the restriction of access to some or all areas of RPoL".
+
+These are short quotes from a page last updated in 2007. Read the whole current text yourself:
+
+* [[The RPoL Terms of Use|https://rpol.net/help/?t=faqs&page=tou]]
+* the "Site Policies" section of the [[RPoL FAQs|https://rpol.net/help/?t=faqs]], which links the other policies
+
+!! Personal use
+
+Keeping a copy of games you play in, for your own reading, is what the terms' "view, download and print" is for, and it is what this tool is made for. Two honest notes about it:
+
+* The build presents the posts in a different form, and where the site gave no RUBB source it converts the site's HTML to RUBB. Where the site provided the post's RUBB text, it is kept as the site's edit or quote form gave it (the quote form's added wrapper is removed); `body-source` says which posts are which (see [[Using the archive wiki]]). A post that cannot be converted exactly is kept as the site's HTML. Whether re-presenting content in a wiki counts as "modified" is for the terms to answer, not this page.
+* Keep the copy yours: store it where others cannot read it.
+
+!! Sharing or publishing
+
+''Any'' sharing has conditions attached. That means giving the wiki file or the saved pages to another person, posting them online, putting them in a repository, or showing them in a public place. Before you do:
+
+* ''Ask the authors.'' The terms require written permission from the author of each piece of content. In a game that is every player and the GM whose posts are in it, and anyone whose portraits or images are included. A GM can also set the rules for their own game.
+* ''Private threads and messages are not public.'' They were written for particular people. Leaving private threads out of a copy (`--exclude-scope private`) removes them, but it does not make the rest free to share: the public posts are still their authors'.
+* ''Age-restricted content.'' RPoL restricts Adult material to game members, and has policies for Mature and Adult games: [[Mature Games Policy|https://rpol.net/help/?t=faqs&page=maturepolicy]], [[Adult Games Policy|https://rpol.net/help/?t=faqs&page=adultpolicy]], [[Adult Rules FAQ|https://rpol.net/help/?t=faqs&page=adultfaq]]. An archive of such a game can carry that content outside its protection. These pages are not summarised here; read them before sharing anything from a game with such a rating.
+* ''Images belong to someone too.'' Embedded images and portraits are copyrighted by whoever made or hosts them.
+* ''Check what is in the file.'' The build lists the private threads, posts and own-account pages it included ("private content: …, check before sharing") and writes a report beside the wiki.
+
+If you cannot get permission, do not share. The project's own repository and these docs contain no real game content, and the demo is an invented game.
+
+!! What the scraper does to the site
+
+* It only reads. Every request is a plain read-only page view, from a short list of allowed pages. It never posts, never submits a form, never deletes, never marks anything read, never logs out. (The edit and quote forms are opened to read their text and never submitted.)
+* It sees only what your account sees, and uses your own logged-in session.
+* It is slow on purpose: a wait between requests (2 seconds by default; `--delay` raises it), a limit on requests per run, back-off when the site answers "429 Too Many Requests", and a stop after repeated failures. Keep the pace gentle, collect in sittings, and use [[rpol-scrape update]] instead of fetching everything again.
+* The Terms of Use name only "e-mail harvesting robots/spiders". They say nothing either way about saving your own games, and they allow the site to restrict access for breaches. You use the scraper at your own risk, as you would any automation on a site you use.
+
+!! Your credentials
+
+The cookie file (`~/.config/rpol-scrape/cookie.txt`) is your login. Do not copy it, paste it into a chat or issue, or commit it. The wiki and the saved pages do not contain it.
+
+!! Not affiliated
+
+This project is independent. It is not made, endorsed or supported by RPoL or by the TiddlyWiki project. "RPoL" and "TiddlyWiki" belong to their owners.

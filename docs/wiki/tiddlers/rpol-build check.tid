@@ -1,0 +1,8 @@
+title: rpol-build check
+tags: rpol-build
+
+Compares the parsed records with the scraper's own counts (`rpol-scrape report`): the threads and posts in each scope and the posts with a collected source. Each line starts with `ok:` or says what differs. Run it after a parse to be sure nothing was lost between the saved pages and the records. See [[rpol-scrape report]].
+
+!! Options
+
+{{rpol-build check options}}

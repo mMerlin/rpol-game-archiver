@@ -1,0 +1,35 @@
+title: rpol-scrape login
+tags: rpol-scrape
+
+Saves the two session cookies the scraper needs (`uid` and `read`) to the cookie file, after you log in yourself in a browser. Run it once, and again whenever the session ends.
+
+!! What it does
+
+# Starts Chrome (or Chromium) with its own, separate profile and a debug port that only your computer can reach. Your normal browser profile is not used.
+# You log in to rpol.net in that window and come back to the terminal and press Enter.
+# It reads the cookies through the debug port, checks with one request that the site accepts them, and writes the cookie file (folder mode 700, file mode 600) and a `user-agent.txt` beside it, so later requests carry the same browser identity.
+# It never prints the cookie values.
+
+The browser can stay open. If a debug browser is already running, `--port` reuses it; `--close` closes it afterwards. `--profile FOLDER` uses another folder for the browser's profile (with the Flatpak Chrome it must be under `~/.var/app/com.google.Chrome`). If Chrome is not found, set `RPOL_CHROME` to its command (for example `flatpak run com.google.Chrome`).
+
+!! Logging in by hand
+
+If `login` does not work for you, log in at rpol.net in your normal browser, open the developer tools console on that page and run
+
+```
+copy(document.cookie.split('; ').filter(c => /^(uid|read)=/.test(c)).join('; '))
+```
+
+then, in a terminal:
+
+```
+umask 077; mkdir -p ~/.config/rpol-scrape; cat > ~/.config/rpol-scrape/cookie.txt
+```
+
+paste, press Enter, then Ctrl-D. Never paste the cookie into a chat, an issue or a commit.
+
+Both cookies are session cookies: they end when the session ends or the browser is restarted. When a command stops with "login check failed" (exit code 3), run `login` again.
+
+!! Options
+
+{{rpol-scrape login options}}

@@ -1,0 +1,24 @@
+$ rpol-scrape --game "The Lantern Road" run --supporting --images --max-requests 40
+game 7001: The Lantern Road
+[1/9] saved game-info http://127.0.0.1:8765/gameinfo.php?gi=7001
+[2/11] saved cast http://127.0.0.1:8765/gameinfo.php?action=cast&gi=7001
+[3/19] saved my-character http://127.0.0.1:8765/usermodules/profile.cgi?gi=7001
+[4/20] saved dice-roller http://127.0.0.1:8765/usermodules/diceroller.cgi?gi=7001
+[5/20] saved scratchpad http://127.0.0.1:8765/usermodules/profile.cgi?action=spad&gi=7001
+[6/20] saved image http://127.0.0.1:8765/img/portrait-10.png
+[7/20] saved image http://127.0.0.1:8765/img/portrait-11.png
+[8/20] saved image http://127.0.0.1:8765/img/portrait-12.png
+[9/20] saved image http://127.0.0.1:8765/img/river.png
+[10/20] saved map http://127.0.0.1:8765/gameinfo.php?action=viewmap&gi=7001
+[11/20] saved image http://127.0.0.1:8765/img/map.png
+[12/20] saved character-desc http://127.0.0.1:8765/gameinfo.php?action=viewdescription&gi=7001&ci=10
+[13/20] saved character-info http://127.0.0.1:8765/gameinfo.php?gi=7001&ci=10
+[14/20] saved character-desc http://127.0.0.1:8765/gameinfo.php?action=viewdescription&gi=7001&ci=11
+[15/20] saved character-info http://127.0.0.1:8765/gameinfo.php?gi=7001&ci=11
+[16/20] saved character-desc http://127.0.0.1:8765/gameinfo.php?action=viewdescription&gi=7001&ci=12
+[17/20] saved character-info http://127.0.0.1:8765/gameinfo.php?gi=7001&ci=12
+[18/20] saved character-desc http://127.0.0.1:8765/gameinfo.php?action=viewdescription&gi=7001&ci=13
+[19/21] saved character-info http://127.0.0.1:8765/gameinfo.php?gi=7001&ci=13
+[20/21] saved rolls http://127.0.0.1:8765/usermodules/profile.cgi?action=rolls&gi=7001&ci=11&timestamp=555
+[21/21] saved image http://127.0.0.1:8765/img/portrait-13.png
+21 requests, 21 saved, 0 failed; stopped: done

@@ -1,0 +1,7 @@
+$ rpol-build --game "The Lantern Road" check
+game 7001: The Lantern Road
+ok: public threads: records 4, scraper report 4
+ok: public posts: records 17, scraper report 17
+ok: private threads: records 2, scraper report 2
+ok: private posts: records 5, scraper report 5
+ok: posts with a collected source: records 20 (including those set aside as ambiguous), scraper report 20

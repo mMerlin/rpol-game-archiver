@@ -1,0 +1,23 @@
+$ rpol-scrape --game "The Lantern Road" sources --scope both --max-requests 40
+game 7001: The Lantern Road
+[1] private thread 21 msg 1 via edit: ok
+[2] private thread 21 msg 2 via quote: ok
+[3] private thread 22 msg 1 via quote: ok
+[4] private thread 22 msg 2 via edit: ok
+[5] private thread 22 msg 3 via quote: ok
+[6] public thread 1 msg 2 via edit: ok
+[7] public thread 2 msg 1 via quote: ok
+[8] public thread 2 msg 2 via edit: ok
+[9] public thread 2 msg 3 via quote: ok
+[10] public thread 2 msg 4 via quote: ok
+[11] public thread 2 msg 5 via edit: ok
+[12] public thread 2 msg 6 via quote: ok
+[13] public thread 2 msg 7 via quote: ok
+[14] public thread 2 msg 8 via edit: ok
+[15] public thread 3 msg 1 via quote: ok
+[16] public thread 3 msg 2 via quote: ok
+[17] public thread 3 msg 3 via edit: ok
+[18] public thread 3 msg 4 via quote: ok
+[19] public thread 4 msg 1 via edit: ok
+[20] public thread 4 msg 2 via quote: ok
+20 requests, 20 sources saved, 0 without text, 2 noted as not obtainable, 0 failed; stopped: done

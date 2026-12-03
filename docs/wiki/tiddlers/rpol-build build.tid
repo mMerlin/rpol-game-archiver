@@ -1,0 +1,31 @@
+title: rpol-build build
+tags: rpol-build
+
+Writes the wiki: the records of the chosen threads become tiddlers, and the TiddlyWiki command line tool packs them with the base wiki into one HTML file in `data/out/<game>/`. Run [[rpol-build parse]] first (and [[rpol-build convert]] to have the site's HTML posts as RUBB).
+
+!! What is included
+
+A whole-game build holds every thread of both scopes, every character, the supporting pages and the images it can embed. A partial build (chosen threads, or one scope left out) still holds all characters and the supporting pages, so the cast and the character pages are complete. Pages only your account could see (ScratchPad, your character details, your die rolls) are tagged `private`, like the private threads.
+
+!! Choosing threads
+
+```
+rpol-build --game "<name>" build                           # everything
+rpol-build --game "<name>" build --thread 87,60            # only these threads (add --scope public|private)
+rpol-build --game "<name>" build --exclude-scope private   # no private threads or own-account pages
+rpol-build --game "<name>" build --exclude-thread 60,private/9   # leave threads out (a bare id: both scopes)
+```
+
+A partial build gets a name that says what it is (`-public`, `-thread-87-60`, `-no-private`, `-without-…`) unless you set `--name`. A selection that leaves no threads is refused.
+
+!! Images
+
+Images are embedded in the file when they were saved (see [[rpol-scrape run]]), up to a size per image, a total and a count (`--image-max-kb`, `--image-budget-mb`, `--image-max-count`). Any image not embedded keeps its original address, which may stop working one day, and is listed in the report. `--no-images` embeds none.
+
+!! The report and the private content line
+
+Beside the wiki the build writes `<name>.report.json`: the file's size and SHA-256, the number of tiddlers, the thread selection, the posts by source (`edit`, `quote`, `converted`, `html-fallback`), the characters, the pages included and left out, the images, and the versions of TiddlyWiki and the plugin. The summary printed at the end of the build also says "private content: …, check before sharing" or "private content: none". Read it before the file goes anywhere: see [[Responsible use]].
+
+!! Options
+
+{{rpol-build build options}}

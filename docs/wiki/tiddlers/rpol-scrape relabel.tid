@@ -1,0 +1,8 @@
+title: rpol-scrape relabel
+tags: rpol-scrape
+
+Saved character files are named `character-<kind>-<ci>-<name>`; the name is only a label. Early runs could label a file with a link word (such as "info") or leave it blank. `relabel` renames the saved files of each character to the best name any saved page offers, and updates the manifest to match. Without `--apply` it only lists the renames. Makes no requests.
+
+!! Options
+
+{{rpol-scrape relabel options}}

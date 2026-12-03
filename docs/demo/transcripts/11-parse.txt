@@ -1,0 +1,7 @@
+$ rpol-build --game "The Lantern Road" parse
+game 7001: The Lantern Road
+records written to data/build/7001-the-lantern-road
+private: 2 threads, 5 posts (2 edit, 3 quote); 0 identical repeat(s) dropped; 0 roll(s)
+public: 4 threads, 17 posts (6 edit, 2 html, 9 quote); 0 identical repeat(s) dropped; 0 roll(s)
+characters: 4 (0 deleted); 0 post(s) by 0 name(s) with no character id
+supporting pages: 15; images: 6 (0 failed)

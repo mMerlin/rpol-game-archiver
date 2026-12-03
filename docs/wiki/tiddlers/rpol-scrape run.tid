@@ -1,0 +1,33 @@
+title: rpol-scrape run
+tags: rpol-scrape
+
+The main collector: it does the work that is still pending and stops when the request limit is reached, so you run it again and again until nothing is left.
+
+!! What a run fetches
+
+* With no selection options, the game's thread lists: the public list pages and (when your account has them) the private ones. These tell [[rpol-scrape inventory]] which threads exist.
+* `--thread TI[,TI]` fetches the given threads (ids from `inventory`), `--all-threads` every thread of the chosen `--scope`. A thread is fetched as one page showing the whole thread (`--mode all`); the site disables that over about 1,000 posts, and then the thread is fetched page by page (`--mode paged`) automatically.
+* `--supporting` adds the supporting pages: game information, the cast, each character's description and information, your own character details, the map, the dice roller page, your die rolls and your ScratchPad.
+* `--images` adds the images the saved pages refer to (portraits, the map, images in posts), including ones on other hosts. Only public addresses are fetched, and the site's own decoration is skipped.
+
+Pages already saved are not fetched again. `--refetch` and `--retry-failed` change that.
+
+!! Examples
+
+```
+rpol-scrape --game "<name>" run --dry-run                          # what is pending; no requests
+rpol-scrape --game "<name>" run --max-requests 3                   # a small real run
+rpol-scrape --game "<name>" run --thread 12 --mode all             # one thread
+rpol-scrape --game "<name>" run --all-threads --max-requests 200   # every public thread; repeat
+rpol-scrape --game "<name>" run --all-threads --scope private      # private threads (or --scope both)
+rpol-scrape --game "<name>" run --supporting --max-requests 60
+rpol-scrape --game "<name>" run --images --max-requests 100
+```
+
+!! Stopping and failures
+
+Ctrl-C or the file `data/STOP` stops cleanly after the current request. A failed page is recorded and left for `--retry-failed`. Exit codes: 0 done or stopped, 3 login expired, 4 the site kept answering 429, 5 three failures in a row (see [[Settings and files]]).
+
+!! Options
+
+{{rpol-scrape run options}}

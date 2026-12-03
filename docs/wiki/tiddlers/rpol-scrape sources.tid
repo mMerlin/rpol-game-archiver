@@ -1,0 +1,20 @@
+title: rpol-scrape sources
+tags: rpol-scrape
+
+Fetches the original RUBB text of each saved post: what the author actually typed, which the rendered page cannot give back exactly.
+
+The site shows that text in a form: the ''edit'' form on your own posts (in any thread) and the ''quote'' form on other authors' posts (in threads that are still open). `sources` opens each form with a plain read-only request, copies the text from it, and never submits it. That is one request per post, so it is the longest step; use `--dry-run` first to count.
+
+* Results are appended to `sources.jsonl` in each thread's folder, one line per post. Lines are only ever added, so a stopped run loses at most one half-written line, and a post that has a line is not asked for again.
+* Other authors' posts in closed threads have neither link, so they have no source. [[rpol-build]] converts the site's HTML for those where it can (see [[rpol-build convert]]).
+* `--retry-failed` asks again for posts whose form came back without text.
+
+```
+rpol-scrape --game "<name>" sources --dry-run
+rpol-scrape --game "<name>" sources --thread 12 --max-requests 20
+rpol-scrape --game "<name>" sources --scope both --max-requests 500
+```
+
+!! Options
+
+{{rpol-scrape sources options}}

@@ -1,0 +1,6 @@
+$ rpol-scrape login
+opening a separate Chrome profile at ~/.config/rpol-scrape/browser-profile
+Log in to rpol.net in that browser window (leave it open), then come back here.
+Press Enter when you are logged in (or type q to quit): 
+cookie file written: ~/.config/rpol-scrape/cookie.txt (mode 600); values are not shown.
+The browser can stay open; the server keeps your session after it closes.

@@ -1,0 +1,18 @@
+title: rpol-build parse
+tags: rpol-build
+
+Reads the saved pages and writes the records to `data/build/<game>/`: threads, the posts of each thread, characters, supporting pages, images and a report. It reads files only.
+
+For each post it picks the best saved copy, prefers the RUBB source the scraper collected, drops identical repeats (a post shown twice with the same text) and notes problems: a repeated message number with different text (`duplicate-differs`), a gap in the numbering (`gap-before`), a source that does not match the rendered post. It finds the dice rolls and takes each author's sidebar (role, post count, bio lines, portrait).
+
+With `--scope` or `--thread` only the post files of those threads are rewritten, and the files that span the whole game (threads, characters, pages, images) are left as they were; a full run is needed after new threads or pages have been saved.
+
+```
+rpol-build --game "<name>" parse
+rpol-build --game "<name>" report
+rpol-build --game "<name>" check
+```
+
+!! Options
+
+{{rpol-build parse options}}

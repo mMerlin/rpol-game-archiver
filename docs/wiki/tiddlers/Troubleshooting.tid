@@ -1,0 +1,20 @@
+title: Troubleshooting
+tags: Contents
+
+|!Message or symptom |!What it means, and what to do |
+|`missing cookie file` |run [[rpol-scrape login]] (or log in by hand, described there) |
+|`login check failed` (exit 3) |the session ended: run [[rpol-scrape login]] again |
+|`matches N games` |the name is ambiguous: use the id from [[rpol-scrape games]] |
+|`no game matches` |check the spelling, or `games --refresh` if you joined a game recently |
+|`no saved home page yet` |`run --dry-run` makes no requests, so it cannot fetch the games list: run `rpol-scrape games` once first |
+|`the browser did not open a debug port` |that browser profile is already open in another Chrome window, or Chrome was not found: close it, or set `RPOL_CHROME` |
+|exit 4 (HTTP 429) |the site asked for slower access: wait, and raise `--delay` |
+|exit 5 |three requests failed in a row: check the connection, then `run --retry-failed` |
+|`no records yet: run rpol-build parse first` |`rpol-build build` needs the records: run [[rpol-build parse]] |
+|`TiddlyWiki is not installed` |in a clone, run `npm install` in the `node/` folder (Node.js is needed); otherwise put `tiddlywiki` on your path (`npm install -g tiddlywiki`) or set `RPOL_TIDDLYWIKI` |
+|`no threads left to build` |the `--thread`, `--scope` and `--exclude-…` options left nothing: see [[rpol-build build]] |
+|private content line says threads are included |expected for a whole-game build; read [[Responsible use]] before sharing |
+|images show as broken in the wiki |those images were not embedded (too big, over the budget, or failed when saved) and the original address no longer works; the build report lists them |
+|a thread is slow to open in the browser |a thread with a thousand posts is one big page; open single posts instead (the `msg #` links) or use the views page |
+
+If something else goes wrong, `rpol-scrape status`, `rpol-scrape report` and `rpol-build check` say what is saved and what the records hold.

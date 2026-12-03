@@ -1,0 +1,8 @@
+title: rpol-build survey
+tags: rpol-build
+
+Counts the HTML constructs (tags, classes, attributes, styles and entities) used by the posts that have no RUBB source, how many times and in how many posts, and writes `survey.json` to the records folder. It shows what the converter has to understand, in order of frequency. It is a diagnostic: you do not need it to build.
+
+!! Options
+
+{{rpol-build survey options}}

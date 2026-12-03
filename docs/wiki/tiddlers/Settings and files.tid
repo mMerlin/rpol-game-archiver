@@ -1,0 +1,40 @@
+title: Settings and files
+tags: Contents
+
+!! Environment variables
+
+Each is an alternative to a command line option or a built-in default.
+
+|!Variable |!Used by |!Meaning |
+|`RPOL_GAME` |both programs |the game, an id or part of its name (same as `--game`) |
+|`RPOL_DATA` |both programs |the data folder (same as `--data-dir`; default `./data`) |
+|`RPOL_COOKIE_FILE` |`rpol-scrape` |the cookie file (same as `--cookie-file`; default `~/.config/rpol-scrape/cookie.txt`) |
+|`RPOL_UA` |`rpol-scrape` |the browser identity string sent with requests; by default the one `login` saved |
+|`RPOL_BASE_URL` |both programs |the site address. Only `https://rpol.net` (the default) or a loopback address such as `http://127.0.0.1:8000` is accepted; the second is for trying the tools against a local test site, as the demo does |
+|`RPOL_CHROME` |`rpol-scrape login` |the command that starts Chrome or Chromium, if it is not found automatically (for example `flatpak run com.google.Chrome`) |
+|`RPOL_TIDDLYWIKI` |`rpol-build` |the command that runs TiddlyWiki, instead of the one installed in `node/` or on the path |
+
+!! Files outside the data folder
+
+|!File |!Contents |
+|`~/.config/rpol-scrape/cookie.txt` |your two session cookies, as one `Cookie` header line. Folder mode 700, file mode 600. This is your login: never share it. |
+|`~/.config/rpol-scrape/user-agent.txt` |the browser identity saved by `login`; later requests send the same |
+
+Everything else the programs write is under the data folder: see [[Data folder]].
+
+!! Controls during a run
+
+* Ctrl-C stops after the current request.
+* Creating the file `data/STOP` also stops cleanly; delete it before the next run.
+* `--max-requests` limits the requests of one run; `--delay` sets the wait between requests (default 2 seconds).
+
+!! Exit codes
+
+|!Code |!`rpol-scrape` |
+|0 |all went well, or the run stopped at your request or its limit |
+|2 |a setting is missing or wrong (no cookie file, unknown game, ...) |
+|3 |login expired: the site no longer accepts the cookies; run [[rpol-scrape login]] |
+|4 |the site kept answering "429 Too Many Requests" after waiting: wait, then raise `--delay` |
+|5 |three requests failed in a row: check the connection, then `run --retry-failed` |
+
+`rpol-build` returns 0 when it did what you asked, 1 when it could not (no records yet, a selection that leaves no threads, TiddlyWiki missing), and 2 when a setting is wrong (no such game, or no saved pages for it yet).

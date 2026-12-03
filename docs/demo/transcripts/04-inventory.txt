@@ -1,0 +1,11 @@
+$ rpol-scrape --game "The Lantern Road" inventory
+game 7001: The Lantern Road
+scope       ti pg grp replies state         last reply               title
+private     21  1           1 open          19:30, Mon 15 Jun        Mira's secret
+private     22  1           2 open          19:30, Mon 15 Jun        Scouting ahead
+public       1  1 0         2 notice closed 19:30, Mon 15 Jun 2026   House rules for the road
+public       2  1 P         7 open          19:30, Mon 15 Jun 2026   Chapter 1: Leaving Harrow
+public       3  1 P         3 open          19:30, Mon 15 Jun 2026   The ferry crossing
+public       4  1 O         1 open          19:30, Mon 15 Jun 2026   Tavern: out of character
+public: 4 threads, 1 notices, 1 closed, 13 replies; pages saved [1]
+private: 2 threads, 0 notices, 0 closed, 3 replies; pages saved [1]

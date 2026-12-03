@@ -1,0 +1,22 @@
+$ rpol-scrape --game "The Lantern Road" status
+game 7001: The Lantern Road
+kind               done  pending  failed
+account-home          1        0       0
+cast                  1        0       0
+character-desc        4        0       0
+character-info        4        0       0
+dice-roller           1        0       0
+game-info             1        0       0
+group-filter          1        0       0
+image                 6        0       0
+map                   1        0       0
+my-character          1        0       0
+private-list          1        0       0
+public-list           1        0       0
+rolls                 1        0       0
+scratchpad            1        0       0
+thread-page           6        0       0
+game folder: 7001-the-lantern-road; stored 42353 bytes; last fetch: 2026-06-15T12:00:00+00:00
+threads saved: public 4 of 4, private 2 of 2; 0 consistency item(s) to look at
+post sources: 20 collected, 2 not obtainable (noted), 0 without text; 0 still to request; 6 thread file(s)
+forbidden URLs (delete, download, logout, markread) in the manifests: 0

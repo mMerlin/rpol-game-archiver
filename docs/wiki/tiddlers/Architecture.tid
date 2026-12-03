@@ -1,0 +1,41 @@
+title: Architecture
+tags: Contents Developer
+
+!! Shape
+
+```
+rpol.net ──(rpol-scrape, GET only)──▶ data/raw/<game>/          saved pages + manifest.jsonl
+                                       │
+                          rpol-build parse ──▶ data/build/<game>/   records (JSON Lines)
+                                       │
+          rpol-build convert / survey / catalogue ──▶ conversions.jsonl, survey.json, ...
+                                       │
+                          rpol-build build ──▶ tiddlers ──▶ TiddlyWiki CLI ──▶ data/out/<game>/<name>.html
+```
+
+Each stage reads only the stage before it. The build stage makes no requests, ever, and the same records always give a byte-identical wiki.
+
+!! Packages
+
+One Python distribution, `rpol-game-archiver`, with two packages and two programs (`src/`):
+
+|!Package |!Program |!Modules |
+|`rpol_scrape` |`rpol-scrape` |`cli`; `config`, `cookies`, `login` (cookie file, the CDP login helper); `client` (paced GET, back-off, login check); `safety` (the allowlist of readable pages, the forbidden actions); `store`, `layout` (the raw store and its manifest, names of files); `plan`, `tasks`, `runner`, `discover` (what to fetch next: the frontier, the run loop, link discovery by page kind); `thread` (parsing thread pages); `sources` (edit and quote forms); `update`; `inventory`, `characters`, `games`, `report` |
+|`rpol_build` |`rpol-build` |`cli`; `records` (raw files to records); `convert`, `check` (HTML to RUBB and the render check), `survey`; `site` (supporting pages, link and image rewriting); `images`; `tiddlers` (records to tiddlers); `wiki` (the base wiki, the work folder, the TiddlyWiki CLI) |
+
+`src/rpol_build/data/TiddlyWiki-rubb.html` is the base: TiddlyWiki with the RUBB plugin, version controlled like source and shipped inside the installed package as package data. `node/` only installs the TiddlyWiki command line tool for a clone; with an installed package, put `tiddlywiki` on your path (`npm install -g tiddlywiki`) or set `RPOL_TIDDLYWIKI`.
+
+!! Principles
+
+* ''Read-only on the site.'' `safety.py` is an allowlist of pages and a denylist of actions (delete, download, mark read, logout); everything else is refused before a request is made. Tests check it, and that no test touches a network except loopback.
+* ''Slow and resumable.'' A manifest entry per page; a page already saved is skipped; `sources.jsonl` is append-only.
+* ''Saved pages are the truth.'' Raw files are kept exactly as received. Everything later is derived and can be rebuilt.
+* ''Never lose a post.'' A post with no usable source or conversion is kept as the site's HTML; nothing is dropped except identical repeats.
+* ''Private stays marked.'' Private threads and own-account pages are tagged `private` all the way, and the build reports them.
+* ''Deterministic.'' No timestamps or random ids in the output; sorted inputs.
+
+!! The test fixtures
+
+The scraper tests run against a small fake RPoL site on the loopback address; the build tests use generated pages. No test contains real game content, and none needs a network.
+
+See [[Records and tiddlers]] for the formats and [[Design history]] for why things are as they are.

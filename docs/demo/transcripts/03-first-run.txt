@@ -1,0 +1,6 @@
+$ rpol-scrape --game "The Lantern Road" run
+game 7001: The Lantern Road
+[1/2] saved public-list http://127.0.0.1:8765/game.php?gi=7001
+[2/3] saved private-list http://127.0.0.1:8765/private.cgi?gi=7001
+[3/3] saved group-filter http://127.0.0.1:8765/game.php?gi=7001&filter=
+3 requests, 3 saved, 0 failed; stopped: done

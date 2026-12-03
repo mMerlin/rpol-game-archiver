@@ -1,0 +1,8 @@
+title: rpol-build report
+tags: rpol-build
+
+Prints the report of the last [[rpol-build parse]]: per scope the threads, the posts by source, the identical repeats dropped, the rolls and the flags; the characters; the supporting pages and images. `--json` prints it as data. (The report of a ''build'' is a separate file next to the wiki: see [[rpol-build build]].)
+
+!! Options
+
+{{rpol-build report options}}

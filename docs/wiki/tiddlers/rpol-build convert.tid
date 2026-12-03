@@ -1,0 +1,17 @@
+title: rpol-build convert
+tags: rpol-build
+
+Posts by other authors in closed threads have no RUBB source: all the site gives is the rendered HTML. `convert` rewrites that HTML as RUBB where it can do so ''exactly'', so those posts read and copy like the others.
+
+For each post it converts the constructs it knows (line breaks, bold, italic, underline, links, lists, quotes, colours and styles, spoilers, images, and so on) and refuses anything unknown, then ''checks'' the result: the RUBB is rendered with the same plugin the wiki uses and compared with the site's HTML. Only a post that renders the same is marked `converted`; any other stays as the site's HTML (`html-fallback`) and says why (a typical reason: a private line, which the site renders in a way the plugin does not write). The reason is kept on the post (`convert-note`). A converted post carries the tag `lossy` when information may be missing from it, because the site shows some content only to some viewers, such as private lines meant for someone else. The results go to `conversions.jsonl`, and [[rpol-build build]] uses them (`--no-converted` ignores them).
+
+The monospace style is written `<tt>`, the toolbar tag authors use; it renders as `<mono>` does.
+
+```
+rpol-build --game "<name>" convert
+rpol-build --game "<name>" convert --thread 12
+```
+
+!! Options
+
+{{rpol-build convert options}}

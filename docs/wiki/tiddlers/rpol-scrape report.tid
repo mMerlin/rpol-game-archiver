@@ -1,0 +1,12 @@
+title: rpol-scrape report
+tags: rpol-scrape
+
+The coverage of the archive and its gaps: how many threads and posts are saved in each scope, how many posts have their RUBB source, which threads are missing pages, and what could not be saved. Makes no requests. `--json` prints the same as data. [[rpol-build check]] compares the build's records with these counts.
+
+```
+rpol-scrape --game "<name>" report
+```
+
+!! Options
+
+{{rpol-scrape report options}}

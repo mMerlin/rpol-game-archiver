@@ -1,0 +1,11 @@
+$ rpol-scrape --game "The Lantern Road" report
+game 7001: The Lantern Road
+report for game 7001
+public: 4 of 4 threads saved (0 behind the list, 0 not saved); 17 posts; 0 consistency item(s)
+private: 2 of 2 threads saved (0 behind the list, 0 not saved); 5 posts; 0 consistency item(s)
+post sources: 20 collected, 2 none
+       2 without source: no edit or quote link  -> build from the rendered HTML
+characters: 4 seen in threads, 0 deleted; 0 post(s) with no character id
+pages saved: cast 1, character-desc 4, character-info 4, dice-roller 1, game-info 1, group-filter 1, image 6, map 1, my-character 1, private-list 1, public-list 1, rolls 1, scratchpad 1, thread-page 6
+manifest: 30 entries, statuses {'200': 30}; mean 2.0 s per page at a delay setting of 2.0 s
+gaps: 0

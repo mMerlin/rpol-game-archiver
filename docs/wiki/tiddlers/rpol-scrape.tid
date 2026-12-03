@@ -1,0 +1,43 @@
+title: rpol-scrape
+tags: Contents
+
+`rpol-scrape` collects the pages of a game, as seen by your logged-in account, and saves them untouched under `data/raw/`. It is the first stage; [[rpol-build]] is the second.
+
+!! How it works
+
+* ''Read-only.'' Every request is a plain read-only page view from a fixed list of allowed pages. It never posts, submits, deletes, logs out or marks anything read. See [[Responsible use]].
+* ''Slow and limited.'' It waits between requests (`--delay`, 2 seconds by default) and does at most `--max-requests` requests per run (10 unless you set it, 50 for `update`). It backs off when the site says "429 Too Many Requests", and stops after three failures in a row.
+* ''Resumable.'' Every saved page is listed in `manifest.jsonl` in the game's folder (see [[Data folder]]). A page that is already saved is not fetched again, so you can stop at any time (Ctrl-C, or create the file `data/STOP`; delete it before the next run) and run the same command again.
+* ''Kinds.'' Pages are grouped by kind: `public-list`, `private-list`, `thread-page`, `game-info`, `cast`, `character-desc`, `character-info`, `my-character`, `dice-roller`, `rolls`, `map`, `scratchpad`, `image` and a few more. [[rpol-scrape status]] counts them.
+* ''Your session.'' It uses the cookies saved by [[rpol-scrape login]]. If the site stops accepting them, it stops with exit code 3 and you log in again.
+
+!! Which game
+
+Every command except `login` and `games` works on one game. Give it with `--game`, an id or part of the name (case does not matter; it must match one game), or set `RPOL_GAME`. Leave it out in a terminal to choose from a numbered list.
+
+!! The commands
+
+|!Command |!What it does |
+|[[rpol-scrape login]] |log in once with a separate browser and save the cookie file |
+|[[rpol-scrape games]] |list your games |
+|[[rpol-scrape run]] |fetch pages: thread lists, threads, supporting pages, images |
+|[[rpol-scrape sources]] |fetch each post's original RUBB text |
+|[[rpol-scrape update]] |bring a finished archive up to date |
+|[[rpol-scrape status]] |done, pending and failed pages per kind |
+|[[rpol-scrape report]] |coverage and gaps of the archive |
+|[[rpol-scrape inventory]] |the threads found on the saved lists |
+|[[rpol-scrape check]] |check the saved thread pages against each other |
+|[[rpol-scrape characters]] |who posted, current or deleted |
+|[[rpol-scrape images]] |the images the saved pages refer to |
+|[[rpol-scrape relabel]] |rename saved character files to their best known name |
+|[[rpol-scrape reset]] |forget one kind of page so the next run fetches it again |
+
+Commands that say "no requests" read only what is already saved.
+
+!! Global options
+
+They go before the command name, for example `rpol-scrape --game "<name>" run`.
+
+{{rpol-scrape global options}}
+
+See also [[Settings and files]] (environment variables, exit codes) and [[Troubleshooting]].

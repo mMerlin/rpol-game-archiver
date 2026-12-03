@@ -1,0 +1,13 @@
+title: rpol-scrape check
+tags: rpol-scrape
+
+Checks the saved thread pages against each other and against the list: the message numbers run without gaps, the number of posts matches the thread's reply count, the pages of a thread agree, and the whole-thread and page-by-page copies agree. For each thread it prints one line per copy (`ok: all: 8 messages (#1..#8)`, `ok: paged: …`) and whether the copies agree; a line starting with `CHECK` needs a look, and the last line counts them. Makes no requests.
+
+```
+rpol-scrape --game "<name>" check
+rpol-scrape --game "<name>" check --thread 12 --scope private
+```
+
+!! Options
+
+{{rpol-scrape check options}}

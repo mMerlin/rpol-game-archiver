@@ -1,0 +1,41 @@
+title: Records and tiddlers
+tags: Contents Developer
+
+The contract between the stages. Names and fields here are what the code writes; the code is the final word.
+
+!! Raw store (`data/raw/<id>-<slug>/`)
+
+`manifest.jsonl`, one line per fetch: `key` (the page's identity: its path and query without volatile parameters), `url`, `kind`, `ids` (page, scope, thread, character ...), `status` (HTTP status; `superseded` once reset), `file`, `bytes`, `sha256`, `fetched`, `title`, `note`. The last line for a key wins. `game.json`: id and name.
+
+!! Records (`data/build/<id>-<slug>/`, JSON Lines)
+
+|!File |!One line per |!Main fields |
+|`threads.jsonl` |thread |`scope`, `ti`, `title`, `starter`, `replies`, `closed`, `notice`, `group`, `activity`, `last_reply`, `saved_mode` |
+|`posts/<scope>/<ti>-<slug>.jsonl` |post |`scope`, `ti`, `msg`, `pos`, `author`, `ci`, `subject`, `posted`, `edited`, `posts_count`, `body`, `body_type` (`rubb` or `html`), `body_source` (`edit`, `quote` or `html`), `rolls`, `flags`, `gap`, `raw_file` |
+|`characters.jsonl` |character, or a name with no id |`ci`, `name`, `other_names`, `role`, `status` (`current`, `deleted`, `no-character-id`), `posts`, `threads`, `threads_list`, `sidebar_*`, `desc_file`, `info_file` |
+|`pages.jsonl` |supporting page |`kind`, `ids`, `url`, `file` |
+|`images.jsonl` |image |`url`, `status`, `file`, `bytes`, `note` |
+|`conversions.jsonl` |post converted from HTML |`scope`, `ti`, `pos`, `status` (`converted` or `fallback`), `rubb`, `reasons`, `lossy`, `constructs` |
+|`build-report.json`, `survey.json`, `pair-catalogue.json` |-- |reports |
+
+!! Tiddlers (`<gi>` is the game id)
+
+|!Title |!What |
+|`<gi>/start` |the start page (tag `start`; `caption` is the game name) |
+|`<gi>/cast`, `<gi>/views` |the characters page; the views page (tag `rpol-index`) |
+|`<gi>/<ti>`, `<gi>/priv/<ti>` |a public or private thread (tags `thread`, `public` or `private`, `notice`; fields `display-title`, `thread-title`, `starter`, `replies`, `closed`, `order`, `prev`, `next`) |
+|`<gi>/<ti>/<msg>` (with `~<pos>` for a repeated number; `priv/` for private) |a post (tags `post`, `public` or `private`, `lossy`; fields `author`, `ci`, `subject`, `posted`, `when`, `character`, `in-thread`, `body-source`, `rolls`, `flags`, `convert-note`, `rpol-part: post`, `prev`, `next`) |
+|`…/meta` |the author box (`rpol-part: meta`; the sidebar fields) |
+|`…/body` |the post text (type `text/x-rubb`, or inline wikitext for the site's HTML; `rpol-part: body`, `body-source`) |
+|`<gi>/char/<ci>`, `<gi>/char/name/<name>` |a character (tag `character`); `…/description` its description (tag `character-description`) |
+|`<gi>/page/<kind>`, `<gi>/page/map/<name>`, `<gi>/page/rolls/<ci>` |supporting pages (tag `page`, and `private` for own-account pages) |
+|`<gi>/img/<file>` |an embedded image (tag `rpol-image`, `source-url`) |
+|`$:/rpol/styles` |the stylesheet |
+|`$:/rpol/filters/<slug>` |saved filters (tag `$:/tags/Filter`) |
+|`$:/rpol/templates/nav` |the navigation bar (tag `$:/tags/ViewTemplate`) |
+|`$:/config/philduby/rubb/PrivateToRecipients` |the "Private to" names, one per line |
+|`$:/state/rpol/<gi>/view/…` |the state of the views page |
+
+Pages the site gave as HTML (supporting pages, descriptions, posts that stay HTML) are written as inline wikitext limited to the HTML rules, so they sit inside the wiki with its styles and cannot run script. Links and images in them are rewritten: to the wiki where the target is in it, to the site's address otherwise, and the site's actions (private message, rMail, die roller and the like) are dropped, keeping their text.
+
+The tiddlers the build writes itself (start, cast, characters, threads, views) are plain wikitext.

@@ -1,0 +1,22 @@
+# Scraped content (other players' posts, private threads) and anything derived from it.
+# Anchored to the repo root so it does not hide test data dirs elsewhere.
+# "/data/*" (not "/data/") so the README can be re-included; git cannot re-include
+# a file inside a directory that is itself ignored.
+/data/*
+!/data/README.md
+
+# credentials
+*.cookie
+cookie.txt
+
+# python
+/.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# node
+node/node_modules/
+/docs/_site/
+/build/
+/dist/

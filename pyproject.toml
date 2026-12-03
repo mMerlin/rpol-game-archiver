@@ -1,0 +1,44 @@
+[project]
+name = "rpol-game-archiver"
+version = "0.1.0"
+description = "Save an RPoL play-by-post game you take part in and build it into one TiddlyWiki file"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "H. Phil Duby" }]
+keywords = ["rpol", "play-by-post", "archive", "tiddlywiki"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment :: Role-Playing",
+    "Topic :: System :: Archiving",
+]
+dependencies = ["requests", "beautifulsoup4", "lxml", "websocket-client"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.urls]
+Homepage = "https://mmerlin.github.io/rpol_game_archiver/"
+Source = "https://github.com/mMerlin/rpol_game_archiver"
+Issues = "https://github.com/mMerlin/rpol_game_archiver/issues"
+Changelog = "https://github.com/mMerlin/rpol_game_archiver/blob/main/CHANGELOG.md"
+
+[project.scripts]
+rpol-scrape = "rpol_scrape.cli:main"
+rpol-build = "rpol_build.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rpol_build = ["data/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

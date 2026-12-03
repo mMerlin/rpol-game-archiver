@@ -1,0 +1,22 @@
+title: rpol-scrape update
+tags: rpol-scrape
+
+Brings a finished archive up to date without fetching everything again. It fetches the thread lists again, then only the threads that are new or have changed since they were saved (more replies, or a newer last post). A thread kept page by page is fetched again page by page, because adding a post shifts every page.
+
+* `--dry-run` lists the threads that are behind according to the lists already saved, with no requests.
+* `--no-lists` skips the lists, to continue an update that already fetched them.
+* `--supporting` fetches the supporting pages again (the cast, characters and so on, which change); `--images` fetches images not yet saved.
+* The default limit is 50 requests; run it again to continue.
+
+An edit to an old post is not noticed, because the lists do not change when a post is edited. To pick one up, fetch that thread again with `run --thread 12 --refetch thread-page`.
+
+After an update, run [[rpol-scrape sources]] for the new posts, then [[rpol-build parse]] and [[rpol-build build]].
+
+```
+rpol-scrape --game "<name>" update --dry-run
+rpol-scrape --game "<name>" update --max-requests 50
+```
+
+!! Options
+
+{{rpol-scrape update options}}

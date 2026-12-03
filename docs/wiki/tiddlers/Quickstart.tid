@@ -1,0 +1,110 @@
+title: Quickstart
+tags: Contents
+
+This takes you from nothing to a finished archive of one game. To see every step run first, with real output, read the [[Demo]]. Each step says what it does and what it asks of the site. Read [[Responsible use]] before you start: the archive is for you; sharing it is a different matter.
+
+!! What you need
+
+* an rpol.net account that can see the game (you play in it or run it)
+* Python 3.11 or newer
+* Node.js, to install the TiddlyWiki command line tool the build uses
+* Chrome or Chromium, for the one-time login helper
+* disk space: a game with thousands of posts saves a few hundred MB of pages and builds a 20 to 30 MB wiki
+
+It is developed and tested on Linux. The programs are plain Python and Node; macOS and Windows are untested.
+
+!! 1. Install
+
+```
+git clone https://github.com/mMerlin/rpol_game_archiver.git
+cd rpol_game_archiver
+python3 -m venv .venv
+.venv/bin/pip install -e .
+(cd node && npm install)
+```
+
+This gives you `.venv/bin/rpol-scrape` and `.venv/bin/rpol-build`. The rest of this page writes just `rpol-scrape` and `rpol-build`: put `.venv/bin` on your path, or type the full path. Run them from the repository folder: saved pages go to `./data`.
+
+!! 2. Log in once
+
+```
+rpol-scrape login
+```
+
+[img[Image login]]
+
+A separate Chrome window opens, with its own profile and a debug port that only your computer can reach. Log in to rpol.net in that window, come back to the terminal and press Enter. The program reads the two session cookies it needs, checks them with one request, and saves them to `~/.config/rpol-scrape/cookie.txt`. It never prints them. See [[rpol-scrape login]] if the browser does not open or you want to log in by hand.
+
+!! 3. Choose your game
+
+```
+rpol-scrape games
+```
+
+lists the games your account shows. Give a game to every later command with `--game`, by id or by part of its name:
+
+```
+rpol-scrape --game "harbor" run --dry-run
+```
+
+The examples below write `--game "<name>"`.
+
+!! 4. A small first run
+
+```
+rpol-scrape --game "<name>" run --dry-run
+rpol-scrape --game "<name>" run --max-requests 3
+rpol-scrape --game "<name>" status
+```
+
+`--dry-run` makes no requests: it shows what is pending. A run is limited by `--max-requests` (10 unless you say otherwise), so nothing ever runs away. A second run asks for nothing that is already saved. You can stop at any time with Ctrl-C, or by creating the file `data/STOP`, and run again to carry on.
+
+!! 5. Collect the game
+
+Repeat each command until it reports that nothing is pending. The numbers are examples.
+
+```
+rpol-scrape --game "<name>" run --all-threads --max-requests 200
+rpol-scrape --game "<name>" run --all-threads --scope private --max-requests 200
+rpol-scrape --game "<name>" run --supporting --max-requests 60
+rpol-scrape --game "<name>" run --images --max-requests 100
+rpol-scrape --game "<name>" sources --scope both --max-requests 500
+rpol-scrape --game "<name>" report
+```
+
+* the first two save every public and then every private thread
+* `--supporting` saves the game information, cast, character pages, map, dice log, your rolls and ScratchPad
+* `--images` saves the portraits and the images in posts
+* `sources` fetches each post's original RUBB text, one request per post, so it is the longest step. Without it the build still works, converting the site's HTML where it can.
+* `report` shows the coverage and any gaps
+
+The scraper waits between requests (2 seconds by default). A big game takes hours in total; spread it over several sittings.
+
+!! 6. Build the wiki
+
+```
+rpol-build --game "<name>" parse
+rpol-build --game "<name>" convert
+rpol-build --game "<name>" build
+```
+
+`parse` writes the records, `convert` turns the posts that have no RUBB source into RUBB where that is exact, and `build` writes the wiki. None of them makes a request, so you can repeat them freely. The summary at the end of `build` says where the file is and warns about private content.
+
+!! 7. Open it
+
+Open the file `data/out/<game folder>/<game folder>.html` in a browser (the build prints its exact path). It is one self-contained file. The start page lists the threads; see [[Using the archive wiki]].
+
+!! Later
+
+```
+rpol-scrape --game "<name>" update --max-requests 50
+rpol-scrape --game "<name>" sources --scope both
+rpol-build --game "<name>" parse
+rpol-build --game "<name>" build
+```
+
+[[rpol-scrape update]] fetches only what changed or is new.
+
+!! Before you share anything
+
+The wiki holds other players' posts, possibly the GM's private notes and your private threads. Handing the file to someone else, or putting it online, is sharing: see [[Responsible use]].

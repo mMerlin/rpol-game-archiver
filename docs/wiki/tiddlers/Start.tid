@@ -1,0 +1,38 @@
+title: Start
+tags: Contents
+
+!! RPoL game archiver
+
+Save a play-by-post game you take part in on [[RPoL|https://rpol.net]] and build it into ''one TiddlyWiki file'': every thread and post, the characters, the supporting pages, the dice log and the images, readable offline, searchable and with the original RUBB text of each post kept for copying.
+
+Two programs do the work. `rpol-scrape` collects the pages with your own logged-in session (plain read-only requests, paced). `rpol-build` turns the saved files into the wiki, and never touches the network. The tool is free software under the MIT licence. The archive it produces is made of other people's writing, and sharing it has conditions: read [[Responsible use]] first.
+
+!!! Getting started
+
+* [[Quickstart]]: from install to your first archive
+* [[Demo]]: a complete run on an invented game, with the real output
+* [[Responsible use]]: what the site's terms allow, and what sharing needs
+* [[Troubleshooting]]
+
+!!! Using the tools
+
+* [[rpol-scrape]]: collect the pages. One page for each command.
+* [[rpol-build]]: build the wiki. One page for each command.
+* [[Settings and files]]: environment variables, the cookie file, exit codes
+* [[Data folder]]: what is saved where
+
+!!! Using the archive
+
+* [[Using the archive wiki]]: threads, posts, characters, views, filters, copying RUBB
+
+!!! Reference and background
+
+* [[Architecture]]
+* [[Records and tiddlers]]: the formats the build reads and writes
+* [[Development]]: setup, tests, rebuilding this documentation
+* [[Contributing]]
+* [[Security policy]]
+* [[RPoL site structure]]
+* [[Design history]]
+* [[Changelog]]
+* [[Third-party software]]

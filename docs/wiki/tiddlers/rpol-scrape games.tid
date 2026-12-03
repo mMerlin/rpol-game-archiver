@@ -1,0 +1,15 @@
+title: rpol-scrape games
+tags: rpol-scrape
+
+Lists the games your account shows on its home page, with deleted games marked.
+
+The first time it makes one request for the home page and saves it (in `data/raw/_account/`); after that it reads the saved copy, so `games` costs nothing. Use `--refresh` after you join a new game. Most other commands use the same saved page to turn a name into a game id.
+
+```
+rpol-scrape games
+rpol-scrape games --refresh
+```
+
+!! Options
+
+{{rpol-scrape games options}}

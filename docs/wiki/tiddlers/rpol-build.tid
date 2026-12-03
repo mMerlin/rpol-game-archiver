@@ -1,0 +1,36 @@
+title: rpol-build
+tags: Contents
+
+`rpol-build` is the second stage. It reads the pages that [[rpol-scrape]] saved and builds one TiddlyWiki file. It ''never touches the network'': no command here makes a request, so every one can be repeated as often as you like.
+
+!! The steps
+
+# [[rpol-build parse]] reads the saved pages into ''records'': plain JSON Lines files in `data/build/<game>/` (see [[Records and tiddlers]]).
+# [[rpol-build survey]], [[rpol-build convert]] and [[rpol-build catalogue]] deal with posts that have no RUBB source, so that they can be shown as RUBB rather than as the site's HTML.
+# [[rpol-build build]] turns the records into tiddlers and the tiddlers into the wiki file, in `data/out/<game>/`.
+# [[rpol-build report]] and [[rpol-build check]] show what was parsed and compare it with the scraper's own counts.
+
+The same records always give the same file, byte for byte, so a rebuild changes only what changed.
+
+!! The commands
+
+|!Command |!What it does |
+|[[rpol-build parse]] |records from the saved files |
+|[[rpol-build survey]] |count the HTML constructs in posts with no RUBB source |
+|[[rpol-build convert]] |convert those posts to RUBB where it renders the same |
+|[[rpol-build catalogue]] |compare the plugin's rendering of each RUBB source with the site's page |
+|[[rpol-build build]] |write the wiki file |
+|[[rpol-build report]] |print the report of the last parse |
+|[[rpol-build check]] |compare the records with the scraper's counts |
+
+!! What goes into the wiki
+
+The base is a TiddlyWiki with the [[RUBB plugin|https://github.com/mMerlin/tw5-rpol-rubb]], which renders RPoL's post markup (RUBB) as the site does (the file `TiddlyWiki-rubb.html`, shipped inside the `rpol_build` package). The build adds a tiddler per thread, per post (wrapper, author box and text), per character, per supporting page and per embedded image, plus a start page, a cast page, a views page, saved filters and a navigation bar. [[Using the archive wiki]] describes what you get; [[Records and tiddlers]] lists the titles and fields.
+
+The wiki is made with the TiddlyWiki command line tool, installed by `npm install` in the `node/` folder of a clone (or found on your path, or named by `RPOL_TIDDLYWIKI`).
+
+!! Global options
+
+{{rpol-build global options}}
+
+The settings in [[Settings and files]] apply here too (`RPOL_GAME`, `RPOL_DATA`). See also [[Troubleshooting]].

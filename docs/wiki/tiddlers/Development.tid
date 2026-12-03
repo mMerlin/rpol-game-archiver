@@ -1,0 +1,55 @@
+title: Development
+tags: Contents Developer
+
+!! Set up
+
+```
+python3 -m venv .venv
+.venv/bin/pip install -e '.[dev]'
+(cd node && npm install)
+```
+
+The build and its tests need the TiddlyWiki command line tool from `npm install` (the tests that need it are skipped when it is missing).
+
+!! Tests
+
+```
+.venv/bin/pytest          # from the repository folder; the tests are in tests/
+```
+
+* The scraper's tests run against a small fake RPoL site on the loopback address. No test uses the real site or any network beyond loopback.
+* The build's tests use generated pages. Some render tiddlers with the real TiddlyWiki tool and the RUBB plugin, to check what the reader will see.
+* Fixtures are invented. Never put real game content (names, ids, posts, private threads) in tests, docs or examples: the repository is public.
+* Two kinds of test keep these docs honest: the option reference is generated from the programs' argument definitions, and `tests/test_docs.py` fails when a command has no page, a page does not list or include its options, a link is broken, or a setting named in the code is not documented.
+
+!! Changing the code
+
+* The scraper must stay read-only: any new page it may read goes in the allowlist in `safety.py` with a test, and nothing that submits, deletes, marks read or logs out is ever allowed.
+* The build must stay free of requests, and deterministic: the same records give the same bytes (a test rebuilds and compares).
+* Add a help text to every command line option; the docs are generated from them.
+
+!! Rebuilding these docs
+
+```
+python3 docs/build_docs.py --check     # list problems in the sources
+python3 docs/build_docs.py             # writes docs/_site/index.html
+```
+
+The hand-written pages are `.tid` files in `docs/wiki/tiddlers/`. The option reference pages are generated at build time and are not files. `CHANGELOG.md`, `docs/dev/` and `docs/history/` are Markdown files imported as they are. Edit the sources, never `docs/_site/`.
+
+!! Continuous integration and publishing
+
+GitHub Actions run the whole test suite on Python 3.11 to 3.13, and check that a built wheel installs outside the repository and finds its base wiki (`.github/workflows/ci.yml`). A second workflow builds this documentation and the demo archive on every push to `main` and publishes them with GitHub Pages (`.github/workflows/pages.yml`). A third workflow (`.github/workflows/release.yml`) runs when a version tag such as `v0.1.0` is pushed: it builds the documentation and the demo archive again and attaches both to the GitHub release as single-file downloads that open offline. The built files are never committed. Nothing in any of them reaches rpol.net.
+
+!! The demo and the pictures
+
+`docs/demo/` holds an invented game, "The Lantern Road", and a small loopback web server (`demo_site.py`) that serves it in the page layout of the site. Nothing in it is real.
+
+```
+python3 docs/demo/make_demo.py             # runs the real programs against it, rewrites docs/demo/transcripts/
+python3 docs/demo/make_demo.py --login     # also runs `rpol-scrape login` in a headless browser (needs Chrome)
+python3 docs/demo/screenshots.py           # remakes docs/images/archive.png and login.png (needs Chrome)
+python3 docs/build_docs.py --demo          # builds these docs and the demo archive, docs/_site/demo.html
+```
+
+Everything `make_demo.py` does happens in a new temporary folder with its own cookie file and browser profile: it never touches your data, your cookie file or your browser profiles. Commit the changed transcripts and pictures when the programs' output changes; a test fails until you do. To point the real programs at the demo yourself, set `RPOL_BASE_URL=http://127.0.0.1:8765` (see [[Settings and files]]).
