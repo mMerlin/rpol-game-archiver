@@ -13,8 +13,8 @@ Thanks for taking an interest. This is a small tool with a narrow job, so the ru
 ## Setting up
 
 ```
-git clone https://github.com/mMerlin/rpol_game_archiver.git
-cd rpol_game_archiver
+git clone https://github.com/mMerlin/rpol-game-archiver.git
+cd rpol-game-archiver
 python3 -m venv .venv
 .venv/bin/pip install -e '.[dev]'
 (cd node && npm install)        # the TiddlyWiki command line tool; tests that need it are skipped without it

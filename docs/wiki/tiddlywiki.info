@@ -1,5 +1,5 @@
 {
-  "description": "rpol_game_archiver documentation",
+  "description": "rpol-game-archiver documentation",
   "plugins": [
     "tiddlywiki/markdown"
   ],

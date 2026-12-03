@@ -16,8 +16,8 @@ It is developed and tested on Linux. The programs are plain Python and Node; mac
 !! 1. Install
 
 ```
-git clone https://github.com/mMerlin/rpol_game_archiver.git
-cd rpol_game_archiver
+git clone https://github.com/mMerlin/rpol-game-archiver.git
+cd rpol-game-archiver
 python3 -m venv .venv
 .venv/bin/pip install -e .
 (cd node && npm install)

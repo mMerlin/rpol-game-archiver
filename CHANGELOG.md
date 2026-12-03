@@ -31,5 +31,5 @@ First public version. Everything below is new in it.
 - A documentation wiki (this one) with a quickstart, manuals for both programs, a guide to the archive wiki, and responsible-use guidance.
 - A demo: an invented game on a local stand-in site, the real programs run against it, recorded transcripts and pictures, and the demo archive built from it.
 
-[Unreleased]: https://github.com/mMerlin/rpol_game_archiver/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/mMerlin/rpol_game_archiver/releases/tag/v0.1.0
+[Unreleased]: https://github.com/mMerlin/rpol-game-archiver/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mMerlin/rpol-game-archiver/releases/tag/v0.1.0

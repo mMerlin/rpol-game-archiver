@@ -15,7 +15,7 @@ Two programs do the work:
 
 ## Documentation
 
-The documentation is a TiddlyWiki: a quickstart, a demo run with real output, a manual page for every command, a guide to the archive wiki, responsible-use guidance and developer notes. It is published at <https://mmerlin.github.io/rpol_game_archiver/> (with the demo archive at [demo.html](https://mmerlin.github.io/rpol_game_archiver/demo.html)). To build it yourself and open it in a browser:
+The documentation is a TiddlyWiki: a quickstart, a demo run with real output, a manual page for every command, a guide to the archive wiki, responsible-use guidance and developer notes. It is published at <https://mmerlin.github.io/rpol-game-archiver/> (with the demo archive at [demo.html](https://mmerlin.github.io/rpol-game-archiver/demo.html)). To build it yourself and open it in a browser:
 
 ```
 python3 docs/build_docs.py        # needs the setup below

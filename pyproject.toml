@@ -21,10 +21,10 @@ dependencies = ["requests", "beautifulsoup4", "lxml", "websocket-client"]
 dev = ["pytest"]
 
 [project.urls]
-Homepage = "https://mmerlin.github.io/rpol_game_archiver/"
-Source = "https://github.com/mMerlin/rpol_game_archiver"
-Issues = "https://github.com/mMerlin/rpol_game_archiver/issues"
-Changelog = "https://github.com/mMerlin/rpol_game_archiver/blob/main/CHANGELOG.md"
+Homepage = "https://mmerlin.github.io/rpol-game-archiver/"
+Source = "https://github.com/mMerlin/rpol-game-archiver"
+Issues = "https://github.com/mMerlin/rpol-game-archiver/issues"
+Changelog = "https://github.com/mMerlin/rpol-game-archiver/blob/main/CHANGELOG.md"
 
 [project.scripts]
 rpol-scrape = "rpol_scrape.cli:main"
